@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<!-- Лендинг ДОДа 20.12.2026 (ver. 1.00): запись на курс «Устный русский» и на пробный урок + обратная связь о встрече.
+     Вид - по макету «Моя пробная неделя» (Maximum_Education_Vladivostok_A5.pdf). Заявка уходит в пульт, в приложение «Клиенты»
+     (адрес - NASTROYKI.priem внизу файла). План - plans/2026-12-18-dod-20-12-prezentacii-lending.md -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MAXIMUM - запись после Дня открытых дверей</title>
+<style>
+:root { --night:#21103F; --violet:#6427B6; --violet2:#4A1B8C; --orange:#FF7A0F; --lav:#F0EAF9; --peach:#FFEFE2; --ink:#1B1030; --grey:#6B6478; --line:#D5CEE0; --ok:#1E9E62; --bad:#D8362B; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { font-family:"Segoe UI", Arial, Helvetica, sans-serif; color:var(--ink); background:#fff; font-size:17px; line-height:1.45; -webkit-text-size-adjust:100%; }
+.wrap { max-width:760px; margin:0 auto; padding:0 20px; }
+h1, h2, h3, .black { font-family:"Arial Black", "Segoe UI Black", "Segoe UI", Arial, sans-serif; font-weight:900; letter-spacing:-.01em; }
+button, input, textarea { font:inherit; color:inherit; }
+
+/* шапка */
+.hero { background:var(--night); color:#fff; position:relative; overflow:hidden; padding:26px 0 44px; }
+.hero::before, .hero::after { content:""; position:absolute; top:-40%; height:200%; transform:skewX(-24deg); }
+.hero::before { right:-90px; width:230px; background:var(--violet); }
+.hero::after { right:150px; width:110px; background:var(--violet2); }
+.hero .klin { position:absolute; right:-30px; bottom:-10px; width:150px; height:110px; background:var(--orange); transform:skewX(-24deg); z-index:1; }
+.hero .wrap { position:relative; z-index:2; }
+.top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.top img { height:44px; width:auto; display:block; }
+.goroda { display:flex; background:rgba(255,255,255,.14); border-radius:999px; padding:4px; }
+.goroda button { border:0; background:transparent; color:#fff; font-weight:700; font-size:13px; letter-spacing:.04em; text-transform:uppercase; padding:9px 14px; border-radius:999px; cursor:pointer; }
+.goroda button.on { background:#fff; color:var(--night); }
+.chip { display:inline-block; background:var(--orange); color:var(--night); font-weight:800; font-size:13px; letter-spacing:.05em; text-transform:uppercase; padding:9px 16px; border-radius:6px; margin-top:34px; }
+.hero h1 { font-size:clamp(38px, 9.5vw, 68px); line-height:1.02; margin-top:18px; max-width:9.5em; }
+.hero h1 span { display:inline-block; border-bottom:6px solid var(--orange); padding-bottom:4px; }
+.hero p { margin-top:22px; max-width:25em; font-size:18px; color:#E7DFF5; }
+
+/* блоки */
+section { padding:38px 0 6px; }
+.zag { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }
+.zag h2 { font-size:24px; line-height:1.15; }
+.zag i { flex:none; width:30px; height:24px; background:var(--orange); clip-path:polygon(0 0, 100% 50%, 0 100%, 0 78%, 62% 50%, 0 22%); }
+
+.vybor { display:grid; gap:14px; }
+.kart { display:grid; grid-template-columns:86px 1fr; background:var(--lav); border-radius:16px; overflow:hidden; cursor:pointer; border:3px solid transparent; text-align:left; width:100%; padding:0; transition:border-color .15s, transform .15s; }
+.kart:hover { transform:translateY(-2px); }
+.kart .n { background:var(--violet); color:#fff; display:grid; place-items:center; font-size:40px; border-radius:14px; }
+.kart.b { background:var(--peach); } .kart.b .n { background:var(--orange); }
+.kart .t { padding:16px 18px 18px; }
+.kart h3 { font-family:inherit; font-weight:800; font-size:20px; line-height:1.2; letter-spacing:0; }
+.kart p { color:var(--grey); margin-top:6px; font-size:16px; }
+.kart .cena { margin-top:10px; display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 12px; font-weight:800; color:var(--violet); }
+.kart .cena b { font-size:26px; color:var(--ink); font-family:"Arial Black", "Segoe UI Black", sans-serif; }
+.kart .cena s { color:var(--grey); font-weight:600; }
+.kart .cena em { font-style:normal; background:var(--orange); color:var(--night); border-radius:6px; padding:3px 9px; font-size:13px; text-transform:uppercase; letter-spacing:.04em; }
+.kart.on { border-color:var(--violet); } .kart.b.on { border-color:var(--orange); }
+.kart .gal { display:none; margin-top:10px; font-weight:800; color:var(--ok); } .kart.on .gal { display:block; }
+
+.shagi { display:grid; gap:10px; counter-reset:s; }
+.shagi li { list-style:none; display:grid; grid-template-columns:44px 1fr; gap:14px; align-items:start; }
+.shagi li::before { counter-increment:s; content:counter(s); width:44px; height:44px; border-radius:10px; background:var(--night); color:#fff; display:grid; place-items:center; font-family:"Arial Black", sans-serif; font-size:18px; }
+.shagi b { display:block; } .shagi span { color:var(--grey); font-size:16px; }
+
+/* анкета */
+.blok { margin-top:22px; }
+.blok > .h { display:flex; align-items:center; gap:14px; background:var(--lav); border-radius:10px; overflow:hidden; font-weight:800; font-size:19px; }
+.blok > .h b { background:var(--violet); color:#fff; padding:9px 15px; border-radius:10px; font-size:15px; }
+label { display:block; margin-top:16px; font-size:15px; color:var(--grey); }
+label .ob { color:var(--orange); }
+input[type=text], input[type=tel], input[type=email], textarea { display:block; width:100%; border:0; border-bottom:2px solid var(--line); padding:8px 0 9px; font-size:19px; color:var(--ink); background:transparent; border-radius:0; outline:none; }
+textarea { min-height:74px; resize:vertical; border:2px solid var(--line); border-radius:10px; padding:10px 12px; margin-top:6px; font-size:17px; }
+input:focus, textarea:focus { border-color:var(--violet); }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.chips button { border:2px solid var(--line); background:#fff; border-radius:999px; padding:9px 16px; font-weight:700; cursor:pointer; min-width:48px; }
+.chips button.on { background:var(--violet); border-color:var(--violet); color:#fff; }
+.zvezdy button { width:48px; height:48px; padding:0; font-size:22px; line-height:1; color:var(--line); border-radius:12px; }
+.zvezdy button.on { background:var(--orange); border-color:var(--orange); color:#fff; }
+.lovushka { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+.sogl { display:grid; grid-template-columns:28px 1fr; gap:12px; align-items:start; margin-top:24px; color:var(--ink); font-size:15px; cursor:pointer; }
+.sogl input { width:26px; height:26px; accent-color:var(--violet); margin-top:1px; }
+.otpr { display:block; width:100%; margin-top:22px; border:0; border-radius:14px; background:var(--orange); color:var(--night); font-family:"Arial Black", "Segoe UI Black", sans-serif; font-size:20px; padding:18px; cursor:pointer; }
+.otpr:disabled { opacity:.6; cursor:wait; }
+.oshibka { display:none; margin-top:14px; background:#FDECEA; color:var(--bad); border-radius:10px; padding:12px 14px; font-weight:700; }
+.oshibka.on { display:block; }
+.gotovo { display:none; background:var(--lav); border-radius:18px; padding:28px 22px; text-align:center; margin-top:8px; }
+.gotovo.on { display:block; }
+.gotovo .znak { width:72px; height:72px; margin:0 auto 14px; border-radius:50%; background:var(--ok); color:#fff; font-size:40px; display:grid; place-items:center; }
+.gotovo h2 { font-size:26px; } .gotovo p { margin-top:10px; color:var(--grey); }
+.zapas .znak { background:var(--orange); } .zapas .svod { color:var(--ink, #1F1140); font-weight:700; white-space:pre-line; text-align:left; background:#fff; border-radius:12px; padding:12px 14px; }
+.gotovo button { margin-top:18px; border:2px solid var(--violet); background:#fff; color:var(--violet); font-weight:800; border-radius:999px; padding:10px 20px; cursor:pointer; }
+
+footer { background:var(--night); color:#fff; margin-top:44px; padding:0 0 30px; }
+footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:18px; }
+footer .wrap::before { content:""; flex:0 0 100%; height:0; border-top:6px solid var(--orange); width:150px; max-width:150px; margin-bottom:8px; }
+footer .g { font-family:"Arial Black", sans-serif; text-transform:uppercase; font-size:19px; }
+footer a { color:#fff; text-decoration:none; font-weight:800; font-size:24px; display:block; margin-top:6px; }
+footer small { display:block; font-size:16px; color:#E7DFF5; margin-top:4px; }
+footer .pr { text-align:right; font-weight:700; }
+@media (max-width:520px) {
+  body { font-size:16px; } .top img { height:36px; } .goroda button { padding:8px 10px; font-size:12px; }
+  .kart { grid-template-columns:62px 1fr; } .kart .n { font-size:30px; }
+  .hero::after { display:none; } .hero::before { right:-150px; } .hero .klin { width:90px; height:70px; }
+  footer .pr { text-align:left; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="klin"></div>
+  <div class="wrap">
+    <div class="top">
+      <img src="assets/logo.png" alt="MAXIMUM Education">
+      <div class="goroda" role="group" aria-label="Город">
+        <button type="button" data-gorod="khv">Хабаровск</button>
+        <button type="button" data-gorod="vvo">Владивосток</button>
+      </div>
+    </div>
+    <div class="chip">День открытых дверей · 20 декабря</div>
+    <h1>Забронируй <span>место</span></h1>
+    <p>Спасибо, что пришли на встречу. Выберите, что попробовать дальше, и оставьте контакты - место будет закреплено за вами.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="vybor">
+    <div class="zag"><h2>Что бронируем</h2><i></i></div>
+    <div class="vybor">
+      <button type="button" class="kart" data-vybor="ustnyj">
+        <div class="n black">9</div>
+        <div class="t">
+          <h3>Устный русский: курс к итоговому собеседованию</h3>
+          <p>Для 9 класса. 6 занятий по 1 ч 15 мин и пробное собеседование в центре - как на настоящем, чтобы перестать бояться. Старт 18 января.</p>
+          <div class="cena"><b>3 500 ₽</b><s>8 000 ₽</s><em>за весь курс до 27 декабря</em></div>
+          <div class="gal">✓ Выбрано</div>
+        </div>
+      </button>
+      <button type="button" class="kart b" data-vybor="probnyj">
+        <div class="n black">0 ₽</div>
+        <div class="t">
+          <h3>Пробный урок: русский или математика</h3>
+          <p>Для 10-11 классов и всех, кто хочет попробовать. Настоящее занятие в MAXIMUM: поймёте, подходит ли вам формат.</p>
+          <div class="cena"><b>Бесплатно</b><em>для участников встречи</em></div>
+          <div class="gal">✓ Выбрано</div>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <section>
+    <div class="zag"><h2>Что будет после заявки</h2><i></i></div>
+    <ol class="shagi">
+      <li><div><b>Вы оставляете контакты</b><span>Это бронь места, а не оплата.</span></div></li>
+      <li><div><b>Менеджер звонит родителю</b><span>Уточняет удобные дни и отвечает на вопросы.</span></div></li>
+      <li><div><b>Вы приходите на занятие</b><span>В наш центр в своём городе.</span></div></li>
+    </ol>
+  </section>
+
+  <section id="anketa">
+    <div class="zag"><h2>Анкета для записи</h2><i></i></div>
+    <form id="forma" novalidate>
+      <div class="blok" id="blokPredmet" hidden>
+        <div class="h"><b>00</b>Предмет пробного урока</div>
+        <div class="chips" data-pole="predmet"><button type="button" data-v="Русский язык">Русский язык</button><button type="button" data-v="Математика">Математика</button></div>
+      </div>
+      <div class="blok">
+        <div class="h"><b>01</b>Данные ученика</div>
+        <label>Фамилия и имя <span class="ob">*</span><input type="text" name="uchenik" autocomplete="off" maxlength="120"></label>
+        <label>Класс <span class="ob">*</span></label>
+        <div class="chips" data-pole="klass"><button type="button" data-v="8">8</button><button type="button" data-v="9">9</button><button type="button" data-v="10">10</button><button type="button" data-v="11">11</button></div>
+        <label>Номер телефона ученика<input type="tel" name="telUchenika" inputmode="tel" placeholder="+7" maxlength="30"></label>
+      </div>
+      <div class="blok">
+        <div class="h"><b>02</b>Данные родителя</div>
+        <label>Фамилия и имя <span class="ob">*</span><input type="text" name="roditel" autocomplete="name" maxlength="120"></label>
+        <label>Номер телефона <span class="ob">*</span><input type="tel" name="telRoditelya" inputmode="tel" autocomplete="tel" placeholder="+7" maxlength="30"></label>
+        <label>Электронная почта <span class="ob">*</span><input type="email" name="pochta" inputmode="email" autocomplete="email" maxlength="120"></label>
+      </div>
+      <div class="blok">
+        <div class="h"><b>03</b>Как вам встреча</div>
+        <label>Оценка встречи</label>
+        <div class="chips zvezdy" data-pole="ocenka"><button type="button" data-v="1">★</button><button type="button" data-v="2">★</button><button type="button" data-v="3">★</button><button type="button" data-v="4">★</button><button type="button" data-v="5">★</button></div>
+        <label>Что было полезнее всего</label>
+        <div class="chips" data-pole="polezno"><button type="button" data-v="Итоги приёма и изменения 2027">Итоги приёма и 2027</button><button type="button" data-v="Результаты пробного экзамена">Результаты пробного экзамена</button><button type="button" data-v="Про колледжи">Про колледжи</button><button type="button" data-v="Открытый урок">Открытый урок</button><button type="button" data-v="Общение с вузами">Общение с вузами</button></div>
+        <label>Что улучшить или о чём рассказать в следующий раз<textarea name="otzyv" maxlength="500"></textarea></label>
+      </div>
+      <div class="lovushka" aria-hidden="true"><label>Сайт<input type="text" name="site" tabindex="-1" autocomplete="off"></label></div>
+      <label class="sogl"><input type="checkbox" name="soglasie"><span>Согласие на обработку персональных данных: MAXIMUM Education свяжется со мной по этой заявке.</span></label>
+      <div class="oshibka" id="oshibka" role="alert"></div>
+      <button class="otpr" type="submit">Забронировать место</button>
+    </form>
+    <div class="gotovo" id="gotovo">
+      <div class="znak">✓</div>
+      <h2>Место за вами</h2>
+      <p id="gotovoTekst"></p>
+      <button type="button" id="esche">Записать ещё одного ребёнка</button>
+    </div>
+    <div class="gotovo zapas" id="zapas">
+      <div class="znak">!</div>
+      <h2>Заявка не отправилась</h2>
+      <p>Покажите этот экран менеджеру MAXIMUM на встрече - он запишет вас сам. Или позвоните: <b id="zapasTel"></b></p>
+      <p class="svod" id="zapasSvod"></p>
+      <button type="button" id="povtor">Отправить ещё раз</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><div class="g" id="fGorod"></div><small id="fAdres"></small><a id="fTel" href="#"></a></div>
+    <div class="pr"><div id="fChasy"></div><small>maximumtest.ru</small></div>
+  </div>
+</footer>
+
+<script>
+// ---------- настройки ----------
+const NASTROYKI = {
+  priem: 'https://portal.maximumkhv.ru/zayavka/dod-20-12',   // дверь заявок пульта → приложение «Клиенты»
+  goroda: {
+    khv: { imya: 'Хабаровск', adres: 'ул. Тургенева, д. 34', tel: '+7 (914) 158-70-13', chasy: '11:00-20:00' },
+    vvo: { imya: 'Владивосток', adres: 'ул. Лазо, д. 26', tel: '+7 (924) 213-70-13', chasy: '11:00-20:00' },
+  },
+};
+// проверка на своём компьютере: страница открыта с localhost - заявки идут в локальный пульт (?api=4411 - его порт)
+const svoy = ['localhost', '127.0.0.1'].includes(location.hostname);
+const portApi = new URLSearchParams(location.search).get('api');
+const PRIEM = svoy && /^\d{4,5}$/.test(portApi || '') ? 'http://127.0.0.1:' + portApi + '/zayavka/dod-20-12' : NASTROYKI.priem;
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const D = { vybor: null, gorod: null, klass: null, predmet: null, ocenka: null, polezno: [] };
+
+function gorod(g) {
+  D.gorod = NASTROYKI.goroda[g] ? g : null;
+  $$('.goroda button').forEach(b => b.classList.toggle('on', b.dataset.gorod === D.gorod));
+  const x = NASTROYKI.goroda[D.gorod || 'khv'], oba = !D.gorod;
+  $('#fGorod').textContent = oba ? 'Хабаровск и Владивосток' : x.imya;
+  $('#fAdres').textContent = oba ? 'Выберите город вверху страницы' : x.adres;
+  $('#fTel').textContent = oba ? '' : x.tel; $('#fTel').href = oba ? '#' : 'tel:+' + x.tel.replace(/\D/g, '');
+  $('#fChasy').textContent = oba ? '' : x.chasy;
+  try { if (D.gorod) localStorage.setItem('dodGorod', D.gorod); } catch (e) {}
+}
+function vybor(v, kAnkete) {
+  D.vybor = v;
+  $$('.kart').forEach(k => k.classList.toggle('on', k.dataset.vybor === v));
+  $('#blokPredmet').hidden = v !== 'probnyj';
+  if (v === 'ustnyj' && !D.klass) chip('klass', '9');
+  if (kAnkete) $('#anketa').scrollIntoView();
+}
+function chip(pole, v) {
+  if (pole === 'polezno') { const i = D.polezno.indexOf(v); i < 0 ? D.polezno.push(v) : D.polezno.splice(i, 1); }
+  else if (pole === 'ocenka') D.ocenka = +v;
+  else D[pole] = v;
+  $$(`[data-pole="${pole}"] button`).forEach(b => b.classList.toggle('on',
+    pole === 'polezno' ? D.polezno.includes(b.dataset.v) : pole === 'ocenka' ? +b.dataset.v <= D.ocenka : b.dataset.v === String(D[pole])));
+}
+const cifry = s => { let x = String(s || '').replace(/\D/g, ''); if (x.length === 11 && x[0] === '8') x = '7' + x.slice(1); if (x.length === 10) x = '7' + x; return /^7\d{10}$/.test(x) ? x : null; };
+function oshibka(t, pole) {
+  const o = $('#oshibka'); o.textContent = t || ''; o.classList.toggle('on', !!t);
+  if (t && pole) { const e = typeof pole === 'string' ? $(pole) : pole; e.scrollIntoView({ block: 'center' }); if (e.focus) e.focus({ preventScroll: true }); }
+  return false;
+}
+
+$$('.goroda button').forEach(b => b.onclick = () => gorod(b.dataset.gorod));
+$$('.kart').forEach(k => k.onclick = () => vybor(k.dataset.vybor, true));
+$$('[data-pole] button').forEach(b => b.onclick = () => chip(b.parentNode.dataset.pole, b.dataset.v));
+$$('input[type=tel]').forEach(i => i.addEventListener('focus', () => { if (!i.value) i.value = '+7 '; }));
+
+$('#forma').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, v = n => f.elements[n].value.trim();
+  if (!D.gorod) return oshibka('Выберите город вверху страницы', '.goroda');
+  if (!D.vybor) return oshibka('Выберите, что бронируем: курс или пробный урок', '#vybor');
+  if (D.vybor === 'probnyj' && !D.predmet) return oshibka('Выберите предмет пробного урока', '#blokPredmet');
+  if (v('uchenik').length < 2) return oshibka('Укажите фамилию и имя ученика', f.elements.uchenik);
+  if (!D.klass) return oshibka('Укажите класс', '[data-pole="klass"]');
+  const tu = v('telUchenika').replace(/^\+7\s*$/, '');
+  if (tu && !cifry(tu)) return oshibka('Телефон ученика - 11 цифр или оставьте поле пустым', f.elements.telUchenika);
+  if (v('roditel').length < 2) return oshibka('Укажите фамилию и имя родителя', f.elements.roditel);
+  if (!cifry(v('telRoditelya'))) return oshibka('Телефон родителя - 11 цифр, например +7 924 000-00-00', f.elements.telRoditelya);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('pochta'))) return oshibka('Проверьте электронную почту', f.elements.pochta);
+  if (!f.elements.soglasie.checked) return oshibka('Поставьте галочку согласия на обработку данных', f.elements.soglasie);
+  oshibka('');
+  const kn = f.querySelector('.otpr'); kn.disabled = true; kn.textContent = 'Отправляем...';
+  const x = NASTROYKI.goroda[D.gorod];
+  const z = { vybor: D.vybor, predmet: D.predmet, gorod: D.gorod, klass: +D.klass, uchenik: v('uchenik'), telUchenika: tu, roditel: v('roditel'),
+    telRoditelya: v('telRoditelya'), pochta: v('pochta'), ocenka: D.ocenka, polezno: D.polezno.join(', '), otzyv: v('otzyv'), soglasie: true, site: v('site') };
+  const itog = await otpravit(z);
+  kn.disabled = false; kn.textContent = 'Забронировать место';
+  if (itog.ok) return gotovo(z);
+  if (itog.tekst) return oshibka(itog.tekst + '. Или позвоните нам: ' + x.tel);   // сервер ответил, что не так в анкете
+  zapas(z);
+});
+
+// отправка: { ok } | { tekst } - сервер объяснил отказ | {} - не дошло (нет связи, сервер недоступен)
+async function otpravit(z) {
+  try {
+    const r = await fetch(PRIEM, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(z) });
+    if (r.ok) return { ok: true };
+    const o = await r.json().catch(() => ({}));
+    return [400, 429].includes(r.status) && o['ошибка'] ? { tekst: o['ошибка'] } : {};
+  } catch (e) { return {}; }
+}
+function gotovo(z) {
+  try { localStorage.removeItem('dodZayavka'); } catch (e) {}
+  $('#gotovoTekst').textContent = (z.vybor === 'ustnyj'
+    ? 'Вы записаны на курс «Устный русский» по цене 3 500 ₽. Старт 18 января. '
+    : 'Вы записаны на бесплатный пробный урок: ' + String(z.predmet).toLowerCase() + '. ')
+    + 'Менеджер позвонит родителю и согласует дни. Вопросы - ' + NASTROYKI.goroda[z.gorod].tel + '.';
+  $('#forma').hidden = true; $('#zapas').classList.remove('on'); $('#gotovo').classList.add('on'); $('#gotovo').scrollIntoView({ block: 'center' });
+}
+// заявка не дошла: её видно на экране (менеджер запишет сам), она хранится в телефоне и уйдёт при следующей попытке
+function zapas(z) {
+  try { localStorage.setItem('dodZayavka', JSON.stringify(z)); } catch (e) {}
+  const x = NASTROYKI.goroda[z.gorod];
+  $('#zapasTel').textContent = x.tel;
+  $('#zapasSvod').textContent = [(z.vybor === 'ustnyj' ? 'Устный русский, 3 500 ₽' : 'Пробный урок: ' + z.predmet) + ' · ' + x.imya,
+    'Ученик: ' + z.uchenik + ', ' + z.klass + ' класс' + (z.telUchenika ? ', ' + z.telUchenika : ''), 'Родитель: ' + z.roditel + ', ' + z.telRoditelya, z.pochta].join('\n');
+  $('#forma').hidden = true; $('#zapas').classList.add('on'); $('#zapas').scrollIntoView({ block: 'center' });
+  $('#povtor').onclick = async () => {
+    const b = $('#povtor'); b.disabled = true; b.textContent = 'Отправляем...';
+    const itog = await otpravit(z);
+    b.disabled = false; b.textContent = 'Отправить ещё раз';
+    if (itog.ok) gotovo(z);
+  };
+}
+$('#esche').onclick = () => {
+  const f = $('#forma'); f.elements.uchenik.value = ''; f.elements.telUchenika.value = ''; f.elements.otzyv.value = '';
+  D.klass = null; chip('klass', ''); f.hidden = false; $('#gotovo').classList.remove('on'); $('#vybor').scrollIntoView();
+};
+
+const p = new URLSearchParams(location.search);
+let g0 = p.get('g'); try { g0 = g0 || localStorage.getItem('dodGorod'); } catch (e) {}
+gorod(g0);
+if (['ustnyj', 'probnyj'].includes(p.get('v'))) vybor(p.get('v'), false);
+// недошедшая заявка с прошлого раза: пробуем отправить молча; не вышло - снова показываем экран для менеджера
+try {
+  const st = JSON.parse(localStorage.getItem('dodZayavka') || 'null');
+  if (st && NASTROYKI.goroda[st.gorod]) otpravit(st).then(i => { if (i.ok) gotovo(st); else if (!i.tekst) zapas(st); else localStorage.removeItem('dodZayavka'); });
+} catch (e) {}
+</script>
+</body>
+</html>
