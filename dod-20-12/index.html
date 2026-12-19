@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<!-- Лендинг ДОДа 20.12.2026 (ver. 1.00): запись на курс «Устный русский» и на пробный урок + обратная связь о встрече.
+<!-- Лендинг ДОДа 20.12.2026 (ver. 1.00): запись на курс «Устный русский» и на пробную неделю + обратная связь о встрече.
      Вид - по макету «Моя пробная неделя» (Maximum_Education_Vladivostok_A5.pdf). Заявка уходит в пульт, в приложение «Клиенты»
      (адрес - NASTROYKI.priem внизу файла). План - plans/2026-12-18-dod-20-12-prezentacii-lending.md -->
 <meta charset="utf-8">
@@ -137,8 +137,8 @@ footer .pr { text-align:right; font-weight:700; }
       <button type="button" class="kart b" data-vybor="probnyj">
         <div class="n black">0 ₽</div>
         <div class="t">
-          <h3>Пробный урок: русский или математика</h3>
-          <p>Для 10-11 классов и всех, кто хочет попробовать. Настоящее занятие в MAXIMUM: поймёте, подходит ли вам формат.</p>
+          <h3>Пробная неделя: русский или математика</h3>
+          <p>Для 10-11 классов и всех, кто хочет попробовать. Неделя настоящих занятий в MAXIMUM: поймёте, подходит ли вам формат.</p>
           <div class="cena"><b>Бесплатно</b><em>для участников встречи</em></div>
           <div class="gal">✓ Выбрано</div>
         </div>
@@ -150,7 +150,7 @@ footer .pr { text-align:right; font-weight:700; }
     <div class="zag"><h2>Анкета для записи</h2><i></i></div>
     <form id="forma" novalidate>
       <div class="blok" id="blokPredmet" hidden>
-        <div class="h"><b>00</b>Предмет пробного урока</div>
+        <div class="h"><b>00</b>Предмет пробной недели</div>
         <div class="chips" data-pole="predmet"><button type="button" data-v="Русский язык">Русский язык</button><button type="button" data-v="Математика">Математика</button></div>
       </div>
       <div class="blok">
@@ -259,8 +259,8 @@ $('#forma').addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target, v = n => f.elements[n].value.trim();
   if (!D.gorod) return oshibka('Выберите город вверху страницы', '.goroda');
-  if (!D.vybor) return oshibka('Выберите, что бронируем: курс или пробный урок', '#vybor');
-  if (D.vybor === 'probnyj' && !D.predmet) return oshibka('Выберите предмет пробного урока', '#blokPredmet');
+  if (!D.vybor) return oshibka('Выберите, что бронируем: курс или пробную неделю', '#vybor');
+  if (D.vybor === 'probnyj' && !D.predmet) return oshibka('Выберите предмет пробной недели', '#blokPredmet');
   if (v('uchenik').length < 2) return oshibka('Укажите фамилию и имя ученика', f.elements.uchenik);
   if (!D.klass) return oshibka('Укажите класс', '[data-pole="klass"]');
   const tu = v('telUchenika').replace(/^\+7\s*$/, '');
@@ -294,7 +294,7 @@ function gotovo(z) {
   try { localStorage.removeItem('dodZayavka'); } catch (e) {}
   $('#gotovoTekst').textContent = (z.vybor === 'ustnyj'
     ? 'Вы записаны на курс «Устный русский» по цене 3 500 ₽. Старт 18 января. '
-    : 'Вы записаны на бесплатный пробный урок: ' + String(z.predmet).toLowerCase() + '. ')
+    : 'Вы записаны на бесплатную пробную неделю: ' + String(z.predmet).toLowerCase() + '. ')
     + 'Менеджер позвонит родителю и согласует дни. Вопросы - ' + NASTROYKI.goroda[z.gorod].tel + '.';
   $('#forma').hidden = true; $('#zapas').classList.remove('on'); $('#gotovo').classList.add('on'); $('#gotovo').scrollIntoView({ block: 'center' });
 }
@@ -303,7 +303,7 @@ function zapas(z) {
   try { localStorage.setItem('dodZayavka', JSON.stringify(z)); } catch (e) {}
   const x = NASTROYKI.goroda[z.gorod];
   $('#zapasTel').textContent = x.tel;
-  $('#zapasSvod').textContent = [(z.vybor === 'ustnyj' ? 'Устный русский, 3 500 ₽' : 'Пробный урок: ' + z.predmet) + ' · ' + x.imya,
+  $('#zapasSvod').textContent = [(z.vybor === 'ustnyj' ? 'Устный русский, 3 500 ₽' : 'Пробная неделя: ' + z.predmet) + ' · ' + x.imya,
     'Ученик: ' + z.uchenik + ', ' + z.klass + ' класс' + (z.telUchenika ? ', ' + z.telUchenika : ''), 'Родитель: ' + z.roditel + ', ' + z.telRoditelya, z.pochta].join('\n');
   $('#forma').hidden = true; $('#zapas').classList.add('on'); $('#zapas').scrollIntoView({ block: 'center' });
   $('#povtor').onclick = async () => {
