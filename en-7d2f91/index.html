@@ -1,0 +1,423 @@
+<!doctype html>
+<!-- Тренажёр английского к зачёту 26.12.2026 (ver. 1.00) -->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Английский к зачёту</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#1d2330; --muted:#6b7280; --line:#e3e1da;
+  --acc:#2644cc; --acc-soft:#e8ecfb; --ok:#1f8a4c; --ok-soft:#e3f4ea; --bad:#c0392b; --bad-soft:#fbe7e4;
+  --warn:#b7791f; --warn-soft:#fdf3dc; --shadow:0 1px 3px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14161c; --card:#1d2029; --ink:#e7e9ee; --muted:#9aa1ad; --line:#2e323d;
+    --acc:#7d93ff; --acc-soft:#252c4a; --ok:#4cc483; --ok-soft:#173326; --bad:#ff7a6b; --bad-soft:#3a1f1c;
+    --warn:#f0b955; --warn-soft:#3a2f17; --shadow:none; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:21px;margin:0 0 12px}
+h3{font-size:17px;margin:22px 0 8px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--shadow)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px}
+button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.pri:hover{filter:brightness(1.08)}
+button.link{border:none;background:none;color:var(--acc);padding:4px 6px}
+button:disabled{opacity:.5;cursor:default}
+button.ok:disabled,button.bad:disabled,button.done:disabled,.opt.ok,.opt.bad{opacity:1}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 18px}
+.bar>i{display:block;height:100%;background:var(--acc);transition:width .25s}
+/* главная */
+.blk{display:grid;grid-template-columns:42px 1fr auto;gap:14px;align-items:center;padding:14px 16px;margin-bottom:10px}
+.num{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--acc-soft);color:var(--acc)}
+.num.done{background:var(--ok-soft);color:var(--ok)}
+.blk .t{font-weight:600}
+.blk .btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.badge{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;background:var(--ok-soft);color:var(--ok);margin-left:6px}
+.badge.w{background:var(--warn-soft);color:var(--warn)}
+@media (max-width:640px){ .blk{grid-template-columns:36px 1fr} .blk .btns{grid-column:1/-1;justify-content:flex-start} .num{width:36px;height:36px} }
+/* задания */
+.step{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.q{font-size:20px;line-height:1.55;margin:10px 0 18px}
+.q .gap{display:inline-block;min-width:80px;border-bottom:2px solid var(--acc);text-align:center;color:var(--acc);font-weight:600;padding:0 4px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{text-align:left;padding:12px 14px;font-size:17px}
+.opt .k{color:var(--muted);font-size:13px;margin-right:8px}
+.opt.ok,.ok-box{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opt.bad,.bad-box{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.fb{margin-top:16px;padding:12px 14px;border-radius:9px;border:1px solid var(--line)}
+.fb.ok{background:var(--ok-soft);border-color:var(--ok)}
+.fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+.fb b.h{display:block;margin-bottom:2px}
+.hide{display:none}
+.ru{color:var(--muted);margin-top:8px}
+input.in{font:inherit;font-size:19px;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;max-width:420px}
+input.in:focus{outline:2px solid var(--acc);border-color:transparent}
+input.in.ok{border-color:var(--ok);background:var(--ok-soft)}
+input.in.bad{border-color:var(--bad);background:var(--bad-soft)}
+.hint{margin-top:10px;color:var(--warn)}
+.foot{margin-top:20px}
+/* карточка */
+.word{font-size:30px;font-weight:700;margin:6px 0 4px}
+.def{font-size:18px;margin-bottom:14px}
+.ex{font-size:18px;padding:12px 14px;border-left:3px solid var(--acc);background:var(--acc-soft);border-radius:0 8px 8px 0}
+.ex b{color:var(--acc)}
+/* сопоставление */
+.mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px 14px}
+.mt .col{display:flex;flex-direction:column;gap:8px}
+.mi{text-align:left;padding:10px 12px;font-size:15px;line-height:1.35}
+.mi.sel{border-color:var(--acc);background:var(--acc-soft)}
+.mi.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);cursor:default}
+.mi.flash{background:var(--bad-soft);border-color:var(--bad)}
+/* сцена */
+.story{font-size:18px;line-height:2.1}
+.story select{font:inherit;font-size:16px;padding:3px 6px;border-radius:7px;border:1px solid var(--acc);background:var(--acc-soft);color:var(--ink);max-width:100%}
+.story select.ok{border-color:var(--ok);background:var(--ok-soft)}
+.story select.bad{border-color:var(--bad);background:var(--bad-soft)}
+.story .fix{color:var(--ok);font-weight:600;font-size:15px;margin-left:4px}
+.tftext{font-size:17px;line-height:1.65;margin-bottom:16px}
+.tfq{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.tfq .s{flex:1}
+.tfq button.on{border-color:var(--acc);background:var(--acc-soft)}
+.tfq button.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.tfq button.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+/* теория и справочник */
+.teo{font-size:16px}
+table.t{border-collapse:collapse;width:100%;margin:8px 0 12px;font-size:15px}
+table.t th,table.t td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+table.t th{background:var(--acc-soft);font-weight:600}
+.teo ol{padding-left:22px}
+.teo li{margin-bottom:6px}
+.dict td.ruc{cursor:pointer;color:var(--muted);min-width:120px}
+.dict td.ruc.open{color:var(--ink)}
+.res{font-size:48px;font-weight:700}
+.errs li{margin-bottom:8px}
+kbd{font:12px monospace;border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script src="dannye.js"></script>
+<script>
+(function(){
+"use strict";
+var K = window.KURS, LS = "eng-trener-v1", app = document.getElementById("app");
+var S = load();
+function load(){ try { var s = JSON.parse(localStorage.getItem(LS)); if (s && s.b && s.i) return s; } catch(e){} return { b:{}, i:{} }; }
+function save(){ try { localStorage.setItem(LS, JSON.stringify(S)); } catch(e){} }
+function mark(key, ok){ if (!key) return; var r = S.i[key] || (S.i[key] = { ok:0, err:0, st:0 }); if (ok){ r.ok++; r.st++; } else { r.err++; r.st = 0; } save(); }
+function weak(key){ var r = S.i[key]; return r && r.err > 0 && r.st < 2; }
+
+// ── утилиты
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]; }); }
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function gap(s){ var m = s.match(/^(.*?)\[([^\]]+)\](.*)$/); return { b: m[1], a: m[2].split("|"), e: m[3] }; }
+function norm(s){ return String(s).toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, " ").replace(/^[\s.,!?]+|[\s.,!?]+$/g, ""); }
+function fill(s, cls){ var g = gap(s); return esc(g.b) + '<b class="' + (cls||"") + '">' + esc(g.a[0]) + "</b>" + esc(g.e); }
+function blank(q){ return esc(q).replace("___", '<span class="gap">&nbsp;?&nbsp;</span>'); }
+function pattern(a){ return a.split(" ").map(function(w){ return w.length < 2 ? w : w[0] + w.slice(1).replace(/[a-z]/gi, "_"); }).join(" "); }
+function blok(id){ for (var i = 0; i < K.bloki.length; i++) if (K.bloki[i].id === id) return K.bloki[i]; }
+
+// ── задания из блока
+function tChoiceW(b, i){
+  var w = b.slova[i], g = gap(w.t), right = g.a[0];
+  var pool = shuffle(b.slova.map(function(x, j){ return j === i ? null : gap(x.t).a[0]; }).filter(function(x){ return x && norm(x) !== norm(right); }));
+  var seen = {}; var others = []; pool.forEach(function(x){ if (!seen[norm(x)] && others.length < 3){ seen[norm(x)] = 1; others.push(x); } });
+  return { k:"choice", key:b.id + ":w" + i, q: g.b + "___" + g.e, o: [right].concat(others), hint: w.d, after: "<b>" + esc(w.w) + "</b> - " + esc(w.ru) };
+}
+function tTypeW(b, i){
+  var w = b.slova[i], g = gap(w.ex);
+  return { k:"type", key:b.id + ":w" + i, q: g.b + "___" + g.e, a: g.a, hint: w.d, after: "<b>" + esc(w.w) + "</b> - " + esc(w.ru) + '<div class="ru">' + esc(w.exRu) + "</div>" };
+}
+function tChoiceG(b, i){ var c = b.choice[i]; return { k:"choice", key:b.id + ":c" + i, q:c.q, o:c.o.slice(), after: esc(c.e) }; }
+function tTypeG(b, i){ var c = b.type[i]; return { k:"type", key:b.id + ":t" + i, q:c.q, a:c.a, after: esc(c.e) }; }
+
+function shagi(b, povtor){
+  var st = [];
+  if (b.tip === "slova"){
+    if (b.teoriya) st.push({ n:"Правило", t:[{ k:"teo", html:b.teoriya }] });
+    if (!povtor) st.push({ n:"Знакомство", t: b.slova.map(function(w, i){ return { k:"card", w:w, i:i }; }) });
+    else st.push({ n:"Быстрый просмотр", t:[{ k:"list", b:b }] });
+    var idx = shuffle(b.slova.map(function(_, i){ return i; })), gr = [];
+    for (var i = 0; i < idx.length; i += 5){ var g = idx.slice(i, i + 5); if (g.length < 3 && gr.length) gr[gr.length - 1] = gr[gr.length - 1].concat(g); else gr.push(g); }
+    st.push({ n:"Сопоставь", t: gr.map(function(g){ return { k:"match", pairs: g.map(function(j){ return { l:b.slova[j].w, r:b.slova[j].d, key:b.id + ":w" + j }; }) }; }) });
+    st.push({ n:"Выбери слово", t: shuffle(b.slova.map(function(_, i){ return tChoiceW(b, i); })) });
+    st.push({ n:"Впиши слово", t: shuffle(b.slova.map(function(_, i){ return tTypeW(b, i); })) });
+  } else if (b.tip === "grammar"){
+    st.push({ n:"Правило", t:[{ k:"teo", html:b.teoriya }] });
+    st.push({ n:"Выбери форму", t: shuffle(b.choice.map(function(_, i){ return tChoiceG(b, i); })) });
+    st.push({ n:"Впиши форму", t: shuffle(b.type.map(function(_, i){ return tTypeG(b, i); })) });
+  }
+  if (b.story) st.push({ n:"Сцена", t:[{ k:"story", s:b.story }] });
+  if (b.tf) st.push({ n:"Чтение", t:[{ k:"tf", s:b.tf }] });
+  return st;
+}
+function shagiFinal(){
+  var ch = [], ty = [], gc = [], gt = [], pr = [], stories = [], tfs = [];
+  K.bloki.forEach(function(b){
+    if (b.tip === "slova" && b.id !== "p1") b.slova.forEach(function(_, i){ ch.push(tChoiceW(b, i)); ty.push(tTypeW(b, i)); });
+    if (b.id === "p1") b.slova.forEach(function(_, i){ pr.push(tChoiceW(b, i)); });
+    if (b.tip === "grammar"){ b.choice.forEach(function(_, i){ gc.push(tChoiceG(b, i)); }); b.type.forEach(function(_, i){ gt.push(tTypeG(b, i)); }); }
+    if (b.story) stories.push(b.story); if (b.tf) tfs.push(b.tf);
+  });
+  var mix = shuffle([].concat(shuffle(ch).slice(0, 9), shuffle(ty).slice(0, 7), shuffle(gc).slice(0, 10), shuffle(gt).slice(0, 4), shuffle(pr).slice(0, 4)));
+  return [ { n:"Задания вперемешку", t: mix }, { n:"Сцена", t:[{ k:"story", s: shuffle(stories)[0] }] }, { n:"Чтение", t:[{ k:"tf", s: shuffle(tfs)[0] }] } ];
+}
+function shagiOshibki(only){
+  var t = [];
+  K.bloki.forEach(function(b){
+    if (only && b.id !== only) return;
+    if (b.tip === "slova") b.slova.forEach(function(_, i){ if (weak(b.id + ":w" + i)){ t.push(tChoiceW(b, i)); t.push(tTypeW(b, i)); } });
+    if (b.tip === "grammar"){ b.choice.forEach(function(_, i){ if (weak(b.id + ":c" + i)) t.push(tChoiceG(b, i)); }); b.type.forEach(function(_, i){ if (weak(b.id + ":t" + i)) t.push(tTypeG(b, i)); }); }
+  });
+  return t.length ? [{ n:"Работа над ошибками", t: shuffle(t) }] : [];
+}
+function countWeak(only){
+  var n = 0;
+  K.bloki.forEach(function(b){
+    if (only && b.id !== only) return;
+    if (b.tip === "slova") b.slova.forEach(function(_, i){ if (weak(b.id + ":w" + i)) n++; });
+    if (b.tip === "grammar"){ b.choice.forEach(function(_, i){ if (weak(b.id + ":c" + i)) n++; }); b.type.forEach(function(_, i){ if (weak(b.id + ":t" + i)) n++; }); }
+  });
+  return n;
+}
+
+// ── прохождение
+var R = null;
+function start(id, mode){
+  var b = blok(id), st;
+  if (mode === "err") st = shagiOshibki(id === "all" ? null : id);
+  else if (b && b.tip === "final") st = shagiFinal();
+  else st = shagi(b, mode === "povtor");
+  if (!st.length){ alert("Ошибок нет - повторять нечего."); return; }
+  var q = [];
+  st.forEach(function(s, si){ s.t.forEach(function(t){ q.push({ s:si, n:s.n, t:t }); }); });
+  R = { id:id, mode:mode, nazv: mode === "err" ? "Работа над ошибками" : b.nazv, q:q, pos:0, ok:0, tot:0, errs:[] };
+  draw();
+}
+function score(ok, label){ R.tot++; if (ok) R.ok++; else if (label) R.errs.push(label); }
+function next(){ R.pos++; if (R.pos >= R.q.length) finish(); else draw(); }
+function requeue(t){ if (t.rq) return; var c = {}; for (var k in t) if (k !== "done" && k !== "used") c[k] = t[k]; c.rq = 1; c.o = c.o ? shuffle(c.o) : c.o; var cur = R.q[R.pos], end = R.pos + 1; while (end < R.q.length && R.q[end].s === cur.s) end++;
+  R.q.splice(Math.min(R.pos + 4, end), 0, { s:cur.s, n:cur.n, t:c }); }
+
+function head(){
+  var cur = R.q[R.pos], pct = Math.round(R.pos / R.q.length * 100);
+  var inStep = R.q.filter(function(x){ return x.s === cur.s; }), k = inStep.indexOf(cur) + 1;
+  return '<div class="top"><button class="link" id="home">← К блокам</button><div class="sp"></div><span class="muted small">' + esc(R.nazv) + "</span></div>" +
+    '<div class="step">' + esc(cur.n) + (inStep.length > 1 ? " · " + k + " из " + inStep.length : "") + '</div><div class="bar"><i style="width:' + pct + '%"></i></div>';
+}
+function draw(){
+  var t = R.q[R.pos].t, h = head(), body = "";
+  if (t.k === "teo") body = '<div class="card teo">' + t.html + '<div class="foot"><button class="pri" id="go">Понятно, дальше <kbd>Enter</kbd></button></div></div>';
+  if (t.k === "card") body = '<div class="card"><div class="word">' + esc(t.w.w) + '</div><div class="def muted">' + esc(t.w.d) + '</div><div class="ex">' + fill(t.w.ex) + '</div>' +
+    '<div class="ru hide" id="ru"><b>' + esc(t.w.ru) + "</b><br>" + esc(t.w.exRu) + '</div><div class="foot row"><button id="tr">Перевод <kbd>Space</kbd></button><div class="sp"></div><button class="pri" id="go">Дальше <kbd>Enter</kbd></button></div></div>';
+  if (t.k === "list") body = '<div class="card"><p class="muted">Пробегите глазами слова блока. Перевод открывается щелчком по ячейке.</p>' + dictTable(t.b) + '<div class="foot"><button class="pri" id="go">Дальше <kbd>Enter</kbd></button></div></div>';
+  if (t.k === "choice") body = '<div class="card"><div class="q">' + blank(t.q) + '</div><div class="opts">' + shuffle(t.o).map(function(o, i){ return '<button class="opt" data-v="' + esc(o) + '"><span class="k">' + (i + 1) + "</span>" + esc(o) + "</button>"; }).join("") + "</div>" +
+    (t.hint ? '<div class="foot"><button class="link" id="hint">Подсказка: значение</button><div class="hint hide" id="hv">' + esc(t.hint) + "</div></div>" : "") + '<div id="fb"></div></div>';
+  if (t.k === "type") body = '<div class="card"><div class="q">' + blank(t.q) + '</div><div class="row"><input class="in" id="in" autocomplete="off" spellcheck="false" placeholder="впишите ответ"><button class="pri" id="chk">Проверить <kbd>Enter</kbd></button></div>' +
+    '<div class="foot"><button class="link" id="hint">Подсказка</button><div class="hint hide" id="hv"></div></div><div id="fb"></div></div>';
+  if (t.k === "match") body = matchHtml(t);
+  if (t.k === "story") body = storyHtml(t);
+  if (t.k === "tf") body = tfHtml(t);
+  app.innerHTML = h + body;
+  document.getElementById("home").onclick = function(){ if (confirm("Выйти из блока? Результат этого прохода не сохранится.")) home(); };
+  bind(t);
+}
+function feedback(ok, right, after){
+  var fb = document.getElementById("fb");
+  fb.innerHTML = '<div class="fb ' + (ok ? "ok" : "bad") + '"><b class="h">' + (ok ? "Верно" : "Неверно. Правильно: " + esc(right)) + "</b>" + (after || "") + '</div><div class="foot"><button class="pri" id="go">Дальше <kbd>Enter</kbd></button></div>';
+  var g = document.getElementById("go"); g.onclick = next; g.focus();
+}
+function bind(t){
+  var go = document.getElementById("go");
+  if (go) go.onclick = next;
+  if (t.k === "card"){ document.getElementById("tr").onclick = function(){ document.getElementById("ru").classList.toggle("hide"); }; }
+  if (t.k === "list") bindDict();
+  var hb = document.getElementById("hint");
+  if (t.k === "choice"){
+    if (hb) hb.onclick = function(){ document.getElementById("hv").classList.remove("hide"); hb.classList.add("hide"); t.used = 1; };
+    var bs = app.querySelectorAll(".opt");
+    bs.forEach(function(b){ b.onclick = function(){
+      if (t.done) return; t.done = 1;
+      var ok = b.getAttribute("data-v") === t.o[0];
+      bs.forEach(function(x){ x.disabled = true; if (x.getAttribute("data-v") === t.o[0]) x.classList.add("ok"); });
+      if (!ok) b.classList.add("bad");
+      if (!t.rq){ score(ok, t.q.replace("___", "[" + t.o[0] + "]")); mark(t.key, ok); } else mark(t.key, ok);
+      if (!ok) requeue(t);
+      feedback(ok, t.o[0], t.after);
+    }; });
+  }
+  if (t.k === "type"){
+    var inp = document.getElementById("in"); inp.focus();
+    var lvl = 0;
+    hb.onclick = function(){ var hv = document.getElementById("hv"); hv.classList.remove("hide");
+      lvl++; if (lvl === 1 && t.hint) hv.textContent = "Значение: " + t.hint; else { hv.textContent = (t.hint ? "Значение: " + t.hint + ". " : "") + "Буквы: " + pattern(t.a[0]); hb.classList.add("hide"); } };
+    document.getElementById("chk").onclick = function(){
+      if (t.done) return; var v = norm(inp.value); if (!v) { inp.focus(); return; }
+      t.done = 1; var ok = t.a.some(function(a){ return norm(a) === v; });
+      inp.classList.add(ok ? "ok" : "bad"); inp.disabled = true; document.getElementById("chk").disabled = true;
+      if (!t.rq){ score(ok, t.q.replace("___", "[" + t.a[0] + "]")); } mark(t.key, ok);
+      if (!ok) requeue(t);
+      feedback(ok, t.a[0], t.after);
+    };
+  }
+  if (t.k === "match") bindMatch(t);
+  if (t.k === "story") bindStory(t);
+  if (t.k === "tf") bindTf(t);
+}
+
+// сопоставление
+function matchHtml(t){
+  t.L = shuffle(t.pairs); t.Rr = shuffle(t.pairs); t.left = t.pairs.length; t.miss = {};
+  return '<div class="card"><p class="muted small" style="margin-top:0">Щёлкните слово слева, затем его определение справа.</p><div class="mt"><div class="col">' +
+    t.L.map(function(p){ return '<button class="mi" data-l="' + esc(p.key) + '">' + esc(p.l) + "</button>"; }).join("") + '</div><div class="col">' +
+    t.Rr.map(function(p){ return '<button class="mi" data-r="' + esc(p.key) + '">' + esc(p.r) + "</button>"; }).join("") + '</div></div><div id="fb"></div></div>';
+}
+function bindMatch(t){
+  var sel = null;
+  app.querySelectorAll("[data-l]").forEach(function(b){ b.onclick = function(){ if (b.classList.contains("done")) return; app.querySelectorAll("[data-l]").forEach(function(x){ x.classList.remove("sel"); }); b.classList.add("sel"); sel = b; }; });
+  app.querySelectorAll("[data-r]").forEach(function(b){ b.onclick = function(){
+    if (!sel || b.classList.contains("done")) return;
+    var k = sel.getAttribute("data-l");
+    if (b.getAttribute("data-r") === k){
+      sel.classList.remove("sel"); sel.classList.add("done"); b.classList.add("done"); sel = null; t.left--;
+      if (!t.miss[k]) { score(true); mark(k, true); }
+      if (!t.left){ var fb = document.getElementById("fb"); fb.innerHTML = '<div class="foot"><button class="pri" id="go">Дальше <kbd>Enter</kbd></button></div>'; var g = document.getElementById("go"); g.onclick = next; g.focus(); }
+    } else {
+      b.classList.add("flash"); setTimeout(function(){ b.classList.remove("flash"); }, 450);
+      if (!t.miss[k]){ t.miss[k] = 1; var p = t.pairs.filter(function(x){ return x.key === k; })[0]; score(false, p.l + " = " + p.r); mark(k, false); }
+    }
+  }; });
+}
+// сцена
+function storyHtml(t){
+  var parts = t.s.text.split(/\{([^}]+)\}/), h = "", n = 0; t.right = [];
+  for (var i = 0; i < parts.length; i++){
+    if (i % 2 === 0) h += esc(parts[i]);
+    else { var o = parts[i].split("|"); t.right.push(o[0]);
+      h += '<select data-n="' + n + '"><option value="">...</option>' + shuffle(o).map(function(x){ return '<option value="' + esc(x) + '">' + esc(x) + "</option>"; }).join("") + '</select><span class="fix" id="fx' + n + '"></span>'; n++; }
+  }
+  return '<div class="card"><h2>' + esc(t.s.zag) + '</h2><p class="muted small">Выберите слово в каждом пропуске, как в Мирере.</p><div class="story">' + h + '</div><div class="foot"><button class="pri" id="chk">Проверить</button></div><div id="fb"></div></div>';
+}
+function bindStory(t){
+  document.getElementById("chk").onclick = function(){
+    var ss = app.querySelectorAll(".story select"), empty = 0;
+    ss.forEach(function(s){ if (!s.value) empty++; });
+    if (empty && !confirm("Не заполнено пропусков: " + empty + ". Проверить так?")) return;
+    var good = 0;
+    ss.forEach(function(s){ var n = +s.getAttribute("data-n"), ok = s.value === t.right[n]; s.disabled = true; s.classList.add(ok ? "ok" : "bad");
+      if (ok) good++; else document.getElementById("fx" + n).textContent = "→ " + t.right[n];
+      score(ok, ok ? null : "Сцена «" + t.s.zag + "»: " + t.right[n]); });
+    this.disabled = true;
+    var fb = document.getElementById("fb");
+    fb.innerHTML = '<div class="fb ' + (good === ss.length ? "ok" : "bad") + '"><b class="h">Верно ' + good + " из " + ss.length + '</b></div><div class="foot"><button class="pri" id="go">Дальше <kbd>Enter</kbd></button></div>';
+    var g = document.getElementById("go"); g.onclick = next; g.focus();
+  };
+}
+// чтение
+function tfHtml(t){
+  t.ans = {};
+  return '<div class="card"><h2>' + esc(t.s.zag) + '</h2><div class="tftext">' + esc(t.s.text) + "</div>" +
+    t.s.q.map(function(q, i){ return '<div class="tfq"><span class="s">' + (i + 1) + ". " + esc(q[0]) + '</span><button data-i="' + i + '" data-v="1">True</button><button data-i="' + i + '" data-v="0">False</button></div>'; }).join("") +
+    '<div class="foot"><button class="pri" id="chk">Проверить</button></div><div id="fb"></div></div>';
+}
+function bindTf(t){
+  app.querySelectorAll(".tfq button").forEach(function(b){ b.onclick = function(){ if (t.done) return; var i = b.getAttribute("data-i");
+    app.querySelectorAll('.tfq button[data-i="' + i + '"]').forEach(function(x){ x.classList.remove("on"); }); b.classList.add("on"); t.ans[i] = b.getAttribute("data-v") === "1"; }; });
+  document.getElementById("chk").onclick = function(){
+    if (Object.keys(t.ans).length < t.s.q.length && !confirm("Ответ дан не на все утверждения. Проверить так?")) return;
+    t.done = 1; var good = 0;
+    t.s.q.forEach(function(q, i){ var ok = t.ans[i] === q[1]; if (ok) good++; score(ok, ok ? null : "Чтение: «" + q[0] + "» - " + (q[1] ? "True" : "False"));
+      app.querySelectorAll('.tfq button[data-i="' + i + '"]').forEach(function(x){ x.disabled = true; var v = x.getAttribute("data-v") === "1";
+        if (v === q[1]) x.classList.add("ok"); else if (x.classList.contains("on")) x.classList.add("bad"); }); });
+    this.disabled = true;
+    var fb = document.getElementById("fb");
+    fb.innerHTML = '<div class="fb ' + (good === t.s.q.length ? "ok" : "bad") + '"><b class="h">Верно ' + good + " из " + t.s.q.length + '</b></div><div class="foot"><button class="pri" id="go">Дальше <kbd>Enter</kbd></button></div>';
+    var g = document.getElementById("go"); g.onclick = next; g.focus();
+  };
+}
+
+function finish(){
+  var pct = R.tot ? Math.round(R.ok / R.tot * 100) : 100;
+  if (R.mode !== "err"){ var r = S.b[R.id] || (S.b[R.id] = { n:0, best:0 }); r.n++; r.last = pct; r.best = Math.max(r.best, pct); r.date = new Date().toISOString().slice(0, 10); save(); }
+  var w = countWeak(R.id === "final" || R.mode === "err" ? null : R.id);
+  app.innerHTML = '<div class="card"><div class="step">' + esc(R.nazv) + '</div><div class="res">' + pct + '%</div><p class="muted">С первой попытки верно ' + R.ok + " из " + R.tot + (R.id === "final" && R.mode !== "err" ? ". На зачёте 60 баллов: это примерно " + Math.round(pct * 0.6) + " из 60." : "") + "</p>" +
+    (R.errs.length ? "<h3>Ошибки</h3><ul class='errs'>" + R.errs.map(function(e){ return "<li>" + esc(e) + "</li>"; }).join("") + "</ul>" : "<p>Без ошибок.</p>") +
+    '<div class="foot row">' + (w ? '<button class="pri" id="err">Повторить ошибки (' + w + ')</button>' : "") + '<button id="home2">К блокам</button></div></div>';
+  document.getElementById("home2").onclick = home;
+  var e = document.getElementById("err"); if (e) e.onclick = function(){ start(R.id === "final" || R.mode === "err" ? "all" : R.id, "err"); };
+  R = null;
+}
+
+// ── справочник
+function dictTable(b){
+  return '<table class="t dict"><tr><th>Слово</th><th>Определение и пример</th><th>Перевод</th></tr>' + b.slova.map(function(w){
+    return "<tr><td><b>" + esc(w.w) + "</b></td><td>" + esc(w.d) + '<div class="muted small" style="margin-top:4px">' + fill(w.ex) + '</div></td><td class="ruc" data-ru="' + esc(w.ru) + '">показать</td></tr>'; }).join("") + "</table>";
+}
+function bindDict(){ app.querySelectorAll(".ruc").forEach(function(td){ td.onclick = function(){ td.classList.toggle("open"); td.textContent = td.classList.contains("open") ? td.getAttribute("data-ru") : "показать"; }; }); }
+function dict(){
+  var h = '<div class="top"><button class="link" id="home">← К блокам</button></div><h1>Справочник</h1><p class="muted">Все правила и слова курса. Перевод - щелчком по ячейке.</p><div class="row" style="margin:10px 0 6px"><button id="all">Открыть весь перевод</button></div>';
+  K.bloki.forEach(function(b){ if (b.tip === "final") return;
+    h += '<div class="card" style="margin-top:14px"><h2>' + esc(b.nazv) + "</h2>" + (b.teoriya ? '<div class="teo">' + b.teoriya + "</div>" : "") + (b.slova ? dictTable(b) : "") + "</div>"; });
+  app.innerHTML = h; bindDict();
+  document.getElementById("home").onclick = home;
+  document.getElementById("all").onclick = function(){ app.querySelectorAll(".ruc").forEach(function(td){ td.classList.add("open"); td.textContent = td.getAttribute("data-ru"); }); };
+  window.scrollTo(0, 0);
+}
+
+// ── главная
+function home(){
+  R = null;
+  var done = K.bloki.filter(function(b){ return S.b[b.id]; }).length, w = countWeak(null);
+  var h = '<h1>Английский к зачёту 26.12</h1><p class="muted">Неделя директора «Траектории»: 6 сюжетов со словами, 3 блока времён и итоговый тест. Блок - 20-30 минут.</p>' +
+    '<div class="row" style="margin:14px 0 18px"><span>Пройдено блоков: <b>' + done + " из " + K.bloki.length + '</b></span><div class="sp"></div>' +
+    (w ? '<button id="werr">Мои ошибки (' + w + ')</button>' : "") + '<button id="dict">Справочник</button></div>';
+  K.bloki.forEach(function(b, i){
+    var r = S.b[b.id], wb = b.tip === "final" ? 0 : countWeak(b.id);
+    h += '<div class="card blk"><div class="num' + (r ? " done" : "") + '">' + (r ? "✓" : i + 1) + '</div><div><div class="t">' + esc(b.nazv) +
+      (r ? '<span class="badge' + (r.best < 80 ? " w" : "") + '">лучший ' + r.best + "%</span>" : "") + '</div><div class="muted small">' + esc(b.opis) + " · ~" + b.min + " мин" + (r ? " · проходов: " + r.n : "") + '</div></div><div class="btns">' +
+      (r && b.tip !== "final" ? '<button data-p="' + b.id + '">Второй проход</button>' : "") + (wb ? '<button data-e="' + b.id + '">Ошибки (' + wb + ")</button>" : "") +
+      '<button class="pri" data-s="' + b.id + '">' + (r ? "Заново" : "Начать") + "</button></div></div>";
+  });
+  h += '<p class="muted small" style="margin-top:24px">Прогресс хранится в этом браузере. <button class="link small" id="reset">Сбросить прогресс</button></p>';
+  app.innerHTML = h;
+  app.querySelectorAll("[data-s]").forEach(function(b){ b.onclick = function(){ start(b.getAttribute("data-s"), "new"); }; });
+  app.querySelectorAll("[data-p]").forEach(function(b){ b.onclick = function(){ start(b.getAttribute("data-p"), "povtor"); }; });
+  app.querySelectorAll("[data-e]").forEach(function(b){ b.onclick = function(){ start(b.getAttribute("data-e"), "err"); }; });
+  var we = document.getElementById("werr"); if (we) we.onclick = function(){ start("all", "err"); };
+  document.getElementById("dict").onclick = dict;
+  document.getElementById("reset").onclick = function(){ if (confirm("Стереть весь прогресс и ошибки?")){ S = { b:{}, i:{} }; save(); home(); } };
+  window.scrollTo(0, 0);
+}
+
+// ── клавиатура
+document.addEventListener("keydown", function(e){
+  if (!R) return;
+  var t = R.q[R.pos] && R.q[R.pos].t; if (!t) return;
+  if (e.key === "Enter"){
+    var go = document.getElementById("go"), chk = document.getElementById("chk");
+    if (go && !go.disabled){ e.preventDefault(); go.click(); return; }
+    if (chk && !chk.disabled && (t.k === "type")){ e.preventDefault(); chk.click(); }
+    return;
+  }
+  if (t.k === "card" && e.key === " "){ e.preventDefault(); document.getElementById("tr").click(); }
+  if (t.k === "choice" && !t.done && /^[1-4]$/.test(e.key)){ var bs = app.querySelectorAll(".opt"); if (bs[+e.key - 1]) bs[+e.key - 1].click(); }
+});
+
+home();
+})();
+</script>
+</body>
+</html>
