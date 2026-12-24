@@ -209,7 +209,7 @@ function start(id, mode){
 }
 function score(ok, label){ R.tot++; if (ok) R.ok++; else if (label) R.errs.push(label); }
 function next(){ R.pos++; if (R.pos >= R.q.length) finish(); else draw(); }
-function requeue(t){ if (t.rq) return; var c = {}; for (var k in t) if (k !== "done" && k !== "used") c[k] = t[k]; c.rq = 1; c.o = c.o ? shuffle(c.o) : c.o; var cur = R.q[R.pos], end = R.pos + 1; while (end < R.q.length && R.q[end].s === cur.s) end++;
+function requeue(t){ if (t.rq) return; var c = {}; for (var k in t) if (k !== "done" && k !== "used") c[k] = t[k]; c.rq = 1; var cur = R.q[R.pos], end = R.pos + 1; while (end < R.q.length && R.q[end].s === cur.s) end++;
   R.q.splice(Math.min(R.pos + 4, end), 0, { s:cur.s, n:cur.n, t:c }); }
 
 function head(){
